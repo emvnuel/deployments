@@ -1,7 +1,7 @@
 # hermes-agent
 
 Hermes Agent gateway (Nous Research) on Kubernetes: Telegram chat frontend,
-`opencode-go` LLM backend (`muse-spark-1.3-contributor` by default), and the
+`opencode-go` LLM backend (`muse-ember-1.1` by default), and the
 web dashboard behind ingress with login/password auth.
 
 ## What runs here

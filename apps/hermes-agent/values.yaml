@@ -27,7 +27,7 @@ common-chart:
   # -- restarts the pod so the subPath-mounted config.yaml is re-resolved
   # -- (kubelet never updates subPath mounts in place).
   podAnnotations:
-    hermes-agent/config-rev: "3"
+    hermes-agent/config-rev: "4"
   image:
     repository: "nousresearch/hermes-agent"
     tag: "v0.22.1"
@@ -155,15 +155,10 @@ persistence:
 hermes:
   # -- LLM provider (Hermes built-in `opencode-go`: $10/mo open-models relay).
   modelProvider: "opencode-go"
-  # -- Default model on the opencode-go relay (verified via `opencode models`).
-  # -- WARNING: for this family opencode-go lists ONLY the `-contributor` id,
-  # -- and Meta may train on prompts/completions. There is no non-contributor
-  # -- `muse-spark-1.3` on this provider (that id lives on the separate
-  # -- `meta-ai` provider + MODEL_API_KEY). Keep this default only if training
-  # -- on Telegram content is acceptable; verified alternatives on opencode-go
-  # -- are e.g. "kimi-k2.7-code" or "minimax-m2.7". Exercise one tool-using
-  # -- turn after switching models — tool-calling is not verified for every id.
-  model: "muse-spark-1.3-contributor"
+  # -- Default model on the opencode-go relay (verified present in the live
+  # -- catalog at https://opencode.ai/zen/go/v1/models; tool-calling exercised
+  # -- in production after the switch).
+  model: "muse-ember-1.1"
   # -- Where agent shell commands execute. `local` = inside this container.
   # -- No isolation — treat allowlists/pairing as the security boundary.
   terminalBackend: "local"
